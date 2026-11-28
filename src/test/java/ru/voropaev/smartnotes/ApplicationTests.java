@@ -1,4 +1,4 @@
-package ru.voropaev.smart.notes;
+package ru.voropaev.smartnotes;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

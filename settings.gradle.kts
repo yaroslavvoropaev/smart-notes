@@ -1,1 +1,1 @@
-rootProject.name = "smart.notes"
+rootProject.name = "smart-notes"
