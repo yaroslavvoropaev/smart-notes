@@ -1,0 +1,67 @@
+### Создать коллекцию (id сохраняется в переменную collectionId)
+POST localhost:8080/api/collections
+Content-Type: application/json
+
+{
+  "name": "Java",
+  "description": "Лекции и конспекты по Java"
+}
+
+> {% client.global.set("collectionId", response.body.id); %}
+
+### Создать вторую коллекцию
+POST localhost:8080/api/collections
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Docker, CI/CD"
+}
+
+### Список (отсортирован по имени)
+GET localhost:8080/api/collections
+
+### Получить созданную коллекцию
+GET localhost:8080/api/collections/{{collectionId}}
+
+### Поменять только описание (имя то же) -> 200
+PUT localhost:8080/api/collections/{{collectionId}}
+Content-Type: application/json
+
+{
+  "name": "Java",
+  "description": "Spring, JPA, многопоточность"
+}
+
+### Переименовать в занятое имя -> 409
+PUT localhost:8080/api/collections/{{collectionId}}
+Content-Type: application/json
+
+{
+  "name": "DevOps"
+}
+
+### Дубликат имени -> 409
+POST localhost:8080/api/collections
+Content-Type: application/json
+
+{
+  "name": "Java"
+}
+
+### Пустое имя -> 400 с полем errors.name
+POST localhost:8080/api/collections
+Content-Type: application/json
+
+{
+  "name": "   "
+}
+
+### Несуществующая коллекция -> 404
+GET localhost:8080/api/collections/999999
+
+### Удалить -> 204
+DELETE localhost:8080/api/collections/{{collectionId}}
+
+### Удалить ещё раз -> 404
+DELETE localhost:8080/api/collections/{{collectionId}}
