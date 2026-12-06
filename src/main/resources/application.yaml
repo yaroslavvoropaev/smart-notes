@@ -1,7 +1,16 @@
+smart-notes:
+  storage:
+    root: ./data/files
+
 spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 70MB
   application:
     name: smart-notes
   jpa:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+

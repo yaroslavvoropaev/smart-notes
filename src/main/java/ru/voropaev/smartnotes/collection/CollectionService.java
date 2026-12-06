@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.voropaev.smartnotes.collection.dto.CollectionResponse;
 import ru.voropaev.smartnotes.collection.dto.CreateCollectionRequest;
+import ru.voropaev.smartnotes.collection.exception.CollectionNotFoundException;
+import ru.voropaev.smartnotes.collection.exception.DuplicateCollectionNameException;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package ru.voropaev.smartnotes.collection;
+package ru.voropaev.smartnotes.collection.exception;
 
 public class CollectionNotFoundException extends RuntimeException {
     public CollectionNotFoundException(Long id) {

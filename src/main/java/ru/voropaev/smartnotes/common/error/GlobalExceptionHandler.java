@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-import ru.voropaev.smartnotes.collection.CollectionNotFoundException;
-import ru.voropaev.smartnotes.collection.DuplicateCollectionNameException;
+import ru.voropaev.smartnotes.collection.exception.CollectionNotFoundException;
+import ru.voropaev.smartnotes.collection.exception.DuplicateCollectionNameException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
