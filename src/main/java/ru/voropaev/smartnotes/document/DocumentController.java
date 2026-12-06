@@ -31,9 +31,9 @@ public class DocumentController {
         return ResponseEntity.created(location).body(response);
     }
 
-    @GetMapping("?collectionId={id}")
-    ResponseEntity<List<DocumentResponse>> getDocuments(@PathVariable @RequestParam Long id) {
-        return ResponseEntity.ok(documentService.getDocuments(id));
+    @GetMapping
+    ResponseEntity<List<DocumentResponse>> getDocuments(@RequestParam(required = false) Long collectionId) {
+        return ResponseEntity.ok(documentService.getDocuments(collectionId));
     }
 
     @GetMapping("/{id}")
