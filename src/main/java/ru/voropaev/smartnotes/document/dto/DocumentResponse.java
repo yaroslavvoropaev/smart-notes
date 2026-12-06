@@ -13,6 +13,7 @@ public record DocumentResponse(
         FileType fileType,
         Long sizeBytes,
         DocumentStatus status,
+        String errorMessage,
         Instant uploadedAt
 ) {
     public static DocumentResponse from(Document document) {
@@ -23,6 +24,7 @@ public record DocumentResponse(
                 document.getFileType(),
                 document.getSizeBytes(),
                 document.getStatus(),
+                document.getErrorMessage(),
                 document.getUploadedAt()
         );
     }

@@ -25,7 +25,7 @@ public class Document {
     @JoinColumn(name = "collection_id")
     private NoteCollection collection;
 
-    @Column(nullable = false, length = 255)
+    @Column(nullable = false)
     private String originalFilename;
 
     @Enumerated(EnumType.STRING)
@@ -49,6 +49,8 @@ public class Document {
     @Column(nullable = false, updatable = false)
     private Instant uploadedAt;
 
+    private String errorMessage;
+
     @Builder
     public Document(NoteCollection collection, String originalFilename, FileType fileType,
                     long sizeBytes, String sha256, String storageKey) {
@@ -60,5 +62,25 @@ public class Document {
         this.storageKey = storageKey;
         this.status = DocumentStatus.PENDING;
         this.uploadedAt = Instant.now();
+    }
+
+    public void markProcessing() {
+        this.status = DocumentStatus.PROCESSING;
+        this.errorMessage = null;
+    }
+
+    public void markReady() {
+        if (status != DocumentStatus.PROCESSING) {
+            throw new IllegalStateException("Document " + id + " can't become READY from " + status);
+        }
+        this.status = DocumentStatus.READY;
+    }
+
+    public void markFailed(String message) {
+        if (message == null || message.isBlank()) {
+            throw new IllegalArgumentException("Failure message is required");
+        }
+        this.status = DocumentStatus.FAILED;
+        this.errorMessage = message;
     }
 }
