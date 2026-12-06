@@ -1,4 +1,4 @@
-package ru.voropaev.smartnotes.extraction;
+package ru.voropaev.smartnotes.extraction.extractor;
 
 import ru.voropaev.smartnotes.document.FileType;
 

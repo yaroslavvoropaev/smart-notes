@@ -1,4 +1,4 @@
-package ru.voropaev.smartnotes.extraction;
+package ru.voropaev.smartnotes.extraction.extractor;
 
 public record ExtractedPart(
         Integer pageNumber,

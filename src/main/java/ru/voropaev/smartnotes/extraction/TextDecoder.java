@@ -1,5 +1,7 @@
 package ru.voropaev.smartnotes.extraction;
 
+import ru.voropaev.smartnotes.extraction.exception.ExtractionException;
+
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;

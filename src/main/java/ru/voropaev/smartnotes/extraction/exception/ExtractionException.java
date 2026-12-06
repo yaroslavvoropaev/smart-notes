@@ -1,4 +1,4 @@
-package ru.voropaev.smartnotes.extraction;
+package ru.voropaev.smartnotes.extraction.exception;
 
 public class ExtractionException extends RuntimeException {
     public ExtractionException(String message) {

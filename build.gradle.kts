@@ -41,9 +41,6 @@ dependencies {
     testAnnotationProcessor("org.projectlombok:lombok")
     implementation("org.apache.pdfbox:pdfbox:3.0.4")
     implementation("org.apache.poi:poi-ooxml:5.4.0")
-    implementation("commons-codec:commons-codec:1.23.0")
-    implementation("org.commonmark:commonmark:0.24.0")
-    implementation("org.commonmark:commonmark-ext-gfm-tables:0.24.0")
 }
 
 tasks.withType<Test> {
