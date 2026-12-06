@@ -14,6 +14,9 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import ru.voropaev.smartnotes.collection.exception.CollectionNotFoundException;
 import ru.voropaev.smartnotes.collection.exception.DuplicateCollectionNameException;
+import ru.voropaev.smartnotes.document.exception.DocumentNotFoundException;
+import ru.voropaev.smartnotes.document.exception.DuplicateDocumentException;
+import ru.voropaev.smartnotes.document.exception.IncorrectFileException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,8 +25,23 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+    @ExceptionHandler(IncorrectFileException.class)
+    ProblemDetail handleIncorrectFile(IncorrectFileException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(DuplicateDocumentException.class)
+    ProblemDetail handleDuplicateDocument(DuplicateDocumentException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
     @ExceptionHandler(CollectionNotFoundException.class)
     ProblemDetail handleNotFound(CollectionNotFoundException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(DocumentNotFoundException.class)
+    ProblemDetail handleNotFound(DocumentNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 

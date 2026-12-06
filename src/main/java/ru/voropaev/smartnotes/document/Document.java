@@ -3,6 +3,7 @@ package ru.voropaev.smartnotes.document;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -48,6 +49,7 @@ public class Document {
     @Column(nullable = false, updatable = false)
     private Instant uploadedAt;
 
+    @Builder
     public Document(NoteCollection collection, String originalFilename, FileType fileType,
                     long sizeBytes, String sha256, String storageKey) {
         this.collection = collection;

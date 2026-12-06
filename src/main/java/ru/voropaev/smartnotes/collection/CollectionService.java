@@ -67,7 +67,9 @@ public class CollectionService {
         noteCollectionRepository.delete(findOrThrow(id));
     }
 
-    private NoteCollection findOrThrow(Long id) {
+
+
+    public NoteCollection findOrThrow(Long id) {
         return noteCollectionRepository.findById(id)
                 .orElseThrow(() -> new CollectionNotFoundException(id));
     }

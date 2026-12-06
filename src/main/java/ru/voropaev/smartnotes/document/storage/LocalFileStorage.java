@@ -1,6 +1,7 @@
 package ru.voropaev.smartnotes.document.storage;
 
 import org.springframework.stereotype.Component;
+import ru.voropaev.smartnotes.document.storage.exception.StorageException;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,7 +23,7 @@ public class LocalFileStorage implements FileStorage {
     public LocalFileStorage(StorageProperties properties) {
         absolutePath = properties.root().toAbsolutePath().normalize();
         try {
-            Files.createDirectories(properties.root());
+            Files.createDirectories(absolutePath);
         } catch (IOException exception) {
             throw new StorageException(exception.getMessage(), exception);
         }
@@ -107,6 +108,7 @@ public class LocalFileStorage implements FileStorage {
         if (!path.startsWith(absolutePath) || path.equals(absolutePath)) {
             throw new StorageException("Invalid storage key: " + storageKey);
         }
-        return absolutePath.resolve(storageKey);
+        return path;
     }
+
 }

@@ -1,4 +1,4 @@
-package ru.voropaev.smartnotes.document.storage;
+package ru.voropaev.smartnotes.document.storage.exception;
 
 public class StorageException extends RuntimeException {
     public StorageException(String message) {
