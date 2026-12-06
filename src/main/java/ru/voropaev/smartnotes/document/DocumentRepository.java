@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface DocumentRepository extends JpaRepository<Document, Long> {
     List<Document> findByCollectionId(Long collectionId);
+
+    List<Document> findByCollectionIdOrderByUploadedAtDesc(Long collectionId);
 }

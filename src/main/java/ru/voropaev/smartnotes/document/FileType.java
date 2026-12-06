@@ -1,21 +1,27 @@
 package ru.voropaev.smartnotes.document;
 
 import lombok.Getter;
+import org.springframework.http.MediaType;
 
 import java.util.Locale;
 import java.util.Optional;
 
 @Getter
 public enum FileType {
-    PDF("pdf"),
-    DOCX("docx"),
-    TXT("txt"),
-    MD("md");
+    PDF("pdf", MediaType.APPLICATION_PDF, true),
+    DOCX("docx", MediaType.parseMediaType(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"), false),
+    TXT("txt", MediaType.parseMediaType("text/plain;charset=UTF-8"), true),
+    MD("md", MediaType.parseMediaType("text/markdown;charset=UTF-8"), false);
 
     private final String extension;
+    private final MediaType mediaType;
+    private final boolean inline;
 
-    FileType(String extension) {
+    FileType(String extension, MediaType mediaType, boolean inline) {
         this.extension = extension;
+        this.mediaType = mediaType;
+        this.inline = inline;
     }
 
     public static Optional<FileType> fromFilename(String filename) {

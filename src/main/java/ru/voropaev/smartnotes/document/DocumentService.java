@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import ru.voropaev.smartnotes.collection.CollectionService;
 import ru.voropaev.smartnotes.collection.NoteCollection;
+import ru.voropaev.smartnotes.document.dto.DocumentContent;
 import ru.voropaev.smartnotes.document.dto.DocumentResponse;
 import ru.voropaev.smartnotes.document.exception.DocumentNotFoundException;
 import ru.voropaev.smartnotes.document.exception.DuplicateDocumentException;
@@ -88,12 +89,12 @@ public class DocumentService {
     @Transactional(readOnly = true)
     public List<DocumentResponse> getDocuments(Long collectionId) {
         if (collectionId == null) {
-            return documentRepository.findAll(Sort.by("uploadedAt")).stream()
+            return documentRepository.findAll(Sort.by("uploadedAt").descending()).stream()
                     .map(DocumentResponse::from)
                     .toList();
         }
 
-        return documentRepository.findByCollectionId(collectionId).stream()
+        return documentRepository.findByCollectionIdOrderByUploadedAtDesc(collectionId).stream()
                 .map(DocumentResponse::from)
                 .toList();
     }
@@ -103,6 +104,18 @@ public class DocumentService {
         Document document = documentRepository.findById(id)
                 .orElseThrow(() -> new DocumentNotFoundException(id));
         return DocumentResponse.from(document);
+    }
+
+    public DocumentContent openContent(Long id) {
+        Document document = documentRepository.findById(id)
+                .orElseThrow(() -> new DocumentNotFoundException(id));
+        InputStream stream = storage.open(document.getStorageKey());
+        return new DocumentContent(
+                document.getOriginalFilename(),
+                document.getFileType(),
+                document.getSizeBytes(),
+                stream
+        );
     }
 
     private static boolean isDuplicate(DataIntegrityViolationException exception) {
