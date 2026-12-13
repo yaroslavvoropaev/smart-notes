@@ -18,6 +18,7 @@ import ru.voropaev.smartnotes.document.exception.IncorrectFileException;
 import ru.voropaev.smartnotes.document.storage.FileStorage;
 import ru.voropaev.smartnotes.document.storage.StoredFile;
 import ru.voropaev.smartnotes.document.storage.exception.StorageException;
+import ru.voropaev.smartnotes.extraction.ExtractionService;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -33,7 +34,7 @@ public class DocumentService {
     private final CollectionService collectionService;
     private final FileStorage storage;
     private final DocumentRepository documentRepository;
-
+    private final ExtractionService extractionService;
 
     public DocumentResponse upload(MultipartFile file, Long collectionId) {
         if (file == null || file.isEmpty() || file.getOriginalFilename() == null) {
@@ -56,6 +57,7 @@ public class DocumentService {
             throw new StorageException("Failed to read uploaded file", e);
         }
 
+        Document saved;
         try {
             Document document = Document.builder()
                     .collection(collection)
@@ -65,7 +67,7 @@ public class DocumentService {
                     .sha256(stored.sha256())
                     .storageKey(stored.storageKey())
                     .build();
-            return DocumentResponse.from(documentRepository.saveAndFlush(document));
+            saved = documentRepository.saveAndFlush(document);
         } catch (RuntimeException exception) {
             deleteFileQuietly(stored.storageKey());
             if (exception instanceof DataIntegrityViolationException violationException && isDuplicate(violationException)) {
@@ -73,6 +75,9 @@ public class DocumentService {
             }
             throw exception;
         }
+
+        extractionService.process(saved.getId());
+        return DocumentResponse.from(saved);
     }
 
     public void delete(Long documentId) {

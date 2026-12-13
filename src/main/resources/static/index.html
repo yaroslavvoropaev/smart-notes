@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">Smart&nbsp;Notes</div>
+
+        <div class="sidebar-label">Коллекции</div>
+        <nav id="collections" class="collections"></nav>
+
+        <form id="collection-form" class="collection-form">
+            <input id="collection-name" placeholder="Новая коллекция" maxlength="64" required>
+            <button type="submit" title="Создать коллекцию">+</button>
+        </form>
+    </aside>
+
+    <main class="main">
+        <form id="search-form" class="search">
+            <input id="search-input" type="search" autocomplete="off"
+                   placeholder="Поиск по содержимому: уровни изоляции, deadlock, &quot;read committed&quot;">
+            <button type="submit">Найти</button>
+        </form>
+
+        <section id="search-section" class="panel" hidden>
+            <div class="panel-head">
+                <h2 id="search-title">Результаты</h2>
+                <button id="search-clear" class="link" type="button">Закрыть</button>
+            </div>
+            <ol id="search-results" class="results"></ol>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2 id="docs-title">Все материалы</h2>
+                <button id="collection-delete" class="link danger" type="button" hidden>Удалить коллекцию</button>
+            </div>
+
+            <label id="dropzone" class="dropzone">
+                <input id="file-input" type="file" multiple accept=".pdf,.docx,.txt,.md" hidden>
+                <span>Перетащите файлы сюда или <u>выберите</u></span>
+                <small id="dropzone-hint">PDF, DOCX, TXT, MD · до 50 МБ</small>
+            </label>
+
+            <ul id="documents" class="documents"></ul>
+        </section>
+    </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
