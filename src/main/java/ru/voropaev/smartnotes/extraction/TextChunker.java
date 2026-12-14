@@ -9,8 +9,7 @@ public final class TextChunker {
 
     private static final int MAX_CHUNK_LENGTH = 2000;
 
-    private TextChunker() {
-    }
+    private TextChunker() {}
 
     public static List<Chunk> chunk(List<ExtractedPart> parts) {
         List<Chunk> chunks = new ArrayList<>();
